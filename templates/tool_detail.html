@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tool.name }} — NovaTeam{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div style="max-width: 1000px; margin: 0 auto;">
+        <div class="tool-card" style="text-align: center;">
+            <div class="tool-icon" style="font-size: 4rem;">{{ tool.icon }}</div>
+            <div class="tool-category">{{ tool.category }}</div>
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">{{ tool.name }}</h1>
+            <div style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                <span>📦 Версия: {{ tool.version }}</span>
+                <span>💾 Размер: {{ tool.size }}</span>
+                <span>💎 Бесплатно</span>
+            </div>
+            
+            <div class="features-list" style="justify-content: center; margin-bottom: 2rem;">
+                {% for feature in tool.features %}
+                <span class="feature-tag">✓ {{ feature }}</span>
+                {% endfor %}
+            </div>
+            
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #aaa;">{{ tool.description }}</p>
+            
+            <div class="cta-buttons" style="justify-content: center;">
+                <a href="https://t.me/awall_paster" class="btn btn-primary" target="_blank">⬇️ Скачать {{ tool.name }}</a>
+                <a href="/tools" class="btn btn-outline">← Назад к списку</a>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.85rem; color: #666;">
+                🔒 Все файлы проходят проверку на вирусы. Скачивание доступно в Telegram канале @awall_paster
+            </p>
+        </div>
+
+        {% if related %}
+        <h2 class="section-title" style="font-size: 1.8rem; margin-top: 3rem;">Похожие инструменты</h2>
+        <div class="tools-grid">
+            {% for t in related %}
+            <div class="tool-card">
+                <div class="tool-icon">{{ t.icon }}</div>
+                <h3 class="tool-name">{{ t.name }}</h3>
+                <p class="tool-description">{{ t.description[:80] }}...</p>
+                <div class="tool-meta">
+                    <span>📦 {{ t.version }}</span>
+                    <span>💾 {{ t.size }}</span>
+                </div>
+                <a href="/tool/{{ t.id }}" class="tool-link">Подробнее →</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

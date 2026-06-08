@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Все инструменты NovaTeam{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1 class="section-title">Все <span class="gradient-text">инструменты</span></h1>
+    <p class="section-subtitle">Более {{ tools|length }} профессиональных инструментов для ваших задач</p>
+    
+    <div class="categories">
+        <a href="/tools" class="category-btn" style="background: #ff3b6f; color: white;">Все</a>
+        {% for cat in categories %}
+        <a href="#" class="category-btn">{{ cat }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="tools-grid">
+        {% for tool in tools %}
+        <div class="tool-card">
+            <div class="tool-icon">{{ tool.icon }}</div>
+            <div class="tool-category">{{ tool.category }}</div>
+            <h3 class="tool-name">{{ tool.name }}</h3>
+            <p class="tool-description">{{ tool.description[:100] }}...</p>
+            <div class="tool-meta">
+                <span>📦 {{ tool.version }}</span>
+                <span>💾 {{ tool.size }}</span>
+            </div>
+            <a href="/tool/{{ tool.id }}" class="tool-link">Подробнее →</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<script>
+    // Простой фильтр по категориям
+    document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            if(this.getAttribute('href') === '#') {
+                e.preventDefault();
+                const category = this.textContent;
+                document.querySelectorAll('.tool-card').forEach(card => {
+                    const cardCat = card.querySelector('.tool-category').textContent;
+                    if(category === 'Все' || cardCat === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                document.querySelectorAll('.category-btn').forEach(b => {
+                    b.style.background = 'rgba(255, 59, 111, 0.1)';
+                    b.style.color = '#ff3b6f';
+                });
+                this.style.background = '#ff3b6f';
+                this.style.color = 'white';
+            }
+        });
+    });
+</script>
+{% endblock %}

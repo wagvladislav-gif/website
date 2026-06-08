@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}NovaTeam — мощные инструменты{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>
+            <span class="gradient-text glow">NovaTeam</span><br>
+            Инструменты для <span class="gradient-text">автоматизации</span>
+        </h1>
+        <p>Парсинг, рассылки, автоматизация аккаунтов и многое другое.<br>Только проверенный софт от команды NovaTeam.</p>
+        <div class="cta-buttons">
+            <a href="/tools" class="btn btn-primary">Все инструменты →</a>
+            <a href="https://t.me/awall_paster" class="btn btn-outline" target="_blank">Telegram канал</a>
+        </div>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">{{ tools_count }}+</div>
+                <div class="stat-label">инструментов</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">5000+</div>
+                <div class="stat-label">пользователей</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">поддержка</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Популярные <span class="gradient-text">инструменты</span></h2>
+    <div class="tools-grid">
+        {% for tool in featured %}
+        <div class="tool-card">
+            <div class="tool-icon">{{ tool.icon }}</div>
+            <div class="tool-category">{{ tool.category }}</div>
+            <h3 class="tool-name">{{ tool.name }}</h3>
+            <p class="tool-description">{{ tool.description[:100] }}...</p>
+            <div class="tool-meta">
+                <span>📦 {{ tool.version }}</span>
+                <span>💾 {{ tool.size }}</span>
+            </div>
+            <a href="/tool/{{ tool.id }}" class="tool-link">Подробнее →</a>
+        </div>
+        {% endfor %}
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="/tools" class="btn btn-outline">Показать все {{ tools_count }} инструментов →</a>
+    </div>
+</section>
+{% endblock %}
